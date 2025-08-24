@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple To-Do</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" aria-labelledby="title">
+    <h1 id="title">To-Do List</h1>
+
+    <!-- Add new todo -->
+    <form id="todo-form" class="todo-form" aria-label="Add a new task">
+      <label for="todo-input" class="sr-only">New task</label>
+      <input id="todo-input" name="todo" type="text" placeholder="What needs to be done?"
+             autocomplete="off" required />
+      <button type="submit" class="btn">Add</button>
+    </form>
+
+    <!-- Controls -->
+    <section class="controls" aria-label="List controls">
+      <div class="filters" role="group" aria-label="Filters">
+        <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="active" aria-pressed="false">Active</button>
+        <button class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+      <div class="stats">
+        <span id="counter" aria-live="polite">0 items</span>
+        <button id="clear-completed" class="link" type="button">Clear completed</button>
+      </div>
+    </section>
+
+    <!-- List -->
+    <ul id="todo-list" class="todo-list" aria-live="polite" aria-label="Tasks"></ul>
+
+    <footer class="footer">
+      <small>Tip: Double-click a task to edit it. Press Enter to save, Esc to cancel.</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
